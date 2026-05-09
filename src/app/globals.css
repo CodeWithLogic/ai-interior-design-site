@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-luxury-cream: #F7F3EE;
+  --color-luxury-ink: #111111;
+  --color-luxury-gold: #A67C52;
+  --color-luxury-muted: #D8CBBE;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-playfair);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 2px);
+  --radius-2xl: calc(var(--radius) + 4px);
+  --radius-3xl: calc(var(--radius) + 8px);
+  --radius-4xl: calc(var(--radius) + 12px);
+}
+
+:root {
+  --background: #F7F3EE;
+  --foreground: #111111;
+  --card: #FFFFFF;
+  --card-foreground: #111111;
+  --popover: #FFFFFF;
+  --popover-foreground: #111111;
+  --primary: #111111;
+  --primary-foreground: #FFFFFF;
+  --secondary: #D8CBBE;
+  --secondary-foreground: #111111;
+  --muted: #EAE1D8;
+  --muted-foreground: #6D6258;
+  --accent: #A67C52;
+  --accent-foreground: #FFFFFF;
+  --destructive: #B42318;
+  --border: color-mix(in srgb, #D8CBBE 78%, #111111 8%);
+  --input: color-mix(in srgb, #D8CBBE 70%, #FFFFFF 30%);
+  --ring: #A67C52;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: #111111;
+  --foreground: #F7F3EE;
+  --card: #191715;
+  --card-foreground: #F7F3EE;
+  --popover: #191715;
+  --popover-foreground: #F7F3EE;
+  --primary: #F7F3EE;
+  --primary-foreground: #111111;
+  --secondary: #2A2521;
+  --secondary-foreground: #F7F3EE;
+  --muted: #2A2521;
+  --muted-foreground: #BDB0A4;
+  --accent: #A67C52;
+  --accent-foreground: #111111;
+  --destructive: #F97066;
+  --border: rgb(255 255 255 / 0.12);
+  --input: rgb(255 255 255 / 0.14);
+  --ring: #D8CBBE;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth font-sans;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+  }
+
+  ::selection {
+    background: rgb(166 124 82 / 0.24);
+  }
+
+  img {
+    @apply select-none;
+  }
+}
+
+.whatsapp-pulse::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 9999px;
+  background: rgb(37 211 102 / 0.24);
+  animation: whatsapp-pulse 2.4s ease-out infinite;
+  z-index: -1;
+}
+
+@keyframes whatsapp-pulse {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.84);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(1.28);
+  }
+}
